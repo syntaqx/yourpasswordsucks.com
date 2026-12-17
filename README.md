@@ -13,11 +13,19 @@ scenarios. Actual attack costs vary with hardware and password-hashing settings.
 
 ## Local development
 
-Requires Node.js 22.12 or newer (Node.js 24 recommended).
+Requires Node.js 26 (the current LTS). The version is pinned in `.nvmrc`, so
+`nvm use` (or `fnm use`) picks it up, and `.npmrc` sets `engine-strict` so npm
+refuses to install on an older Node.
 
 ```sh
 npm ci
 npm run dev
+```
+
+Run the unit tests (Vitest, with Testing Library for the UI) with:
+
+```sh
+npm test
 ```
 
 Create the production site with:
@@ -26,5 +34,14 @@ Create the production site with:
 npm run build
 ```
 
-Vite writes the static site to `dist/`. Pushes to `main` build and deploy that
-directory to GitHub Pages through the workflow in `.github/workflows/static.yml`.
+Vite writes the static site to `dist/`.
+
+## CI and deployment
+
+- **Pull requests** run the tests and build through `.github/workflows/ci.yml`.
+  The `build` check is required before anything merges into `main`.
+- **Pushes to `main`** build and deploy `dist/` to GitHub Pages through
+  `.github/workflows/static.yml`.
+- **Dependabot** opens grouped weekly PRs for npm and GitHub Actions updates.
+  Minor and patch updates merge automatically once CI passes; major updates
+  wait for review.
