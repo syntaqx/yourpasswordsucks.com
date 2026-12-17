@@ -1,5 +1,8 @@
 version: 2
 updates:
+  # Minor/patch updates are grouped into one weekly PR and auto-merged by
+  # .github/workflows/dependabot-automerge.yml once the build passes.
+  # Major updates arrive as individual PRs for manual review.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -7,6 +10,7 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
@@ -15,3 +19,4 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+        update-types: [minor, patch]
